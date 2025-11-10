@@ -1,12 +1,11 @@
-import React, { useContext } from 'react';
 import { AppContext } from '../Context/AppContext';
 import { Link } from 'react-router';
 
 const DoctorCard = ({ doctor }) => {
 
-   const {name, image, speciality, education, workingAt, experience} = doctor; 
+ const {id,name, image, speciality, education, workingAt, experience} = doctor; 
 
-    const {handleAppoinmentDoctor} = useContext(AppContext)
+   
 
 
     return (
@@ -25,13 +24,10 @@ const DoctorCard = ({ doctor }) => {
                         <p>Workin At : {workingAt}</p>
                     </div>
                     <div className="badge badge-info text-white">{experience}</div>
-                    <div className='flex justify-center'>
-                        <Link to={'/appointments'}>
-                        <button onClick={()=>handleAppoinmentDoctor({name,image,speciality})} className='badge badge-info py-4 text-white'>
-                            Appoionment
-                        </button>
-                        </Link>
-                    </div>
+                    
+                         <Link className='btn btn-primary w-full' to={`/doctors-details/${id}`}>Show Details</Link>
+                        
+                
                 </div>
             </div>
         </div>

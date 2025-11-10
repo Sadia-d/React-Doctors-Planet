@@ -4,11 +4,11 @@ import { AppContext } from "./AppContext";
 
 const ContextProvider = ({children}) => {
 
-    const [selectDoctor , setSelectDoctor] = useState(null)
+ const [selectedDoctor, setSelectedDoctor] = useState("");
 
     const handleAppoinmentDoctor = (doctors)=>{
-        console.log('I got it' , doctors);
-        setSelectDoctor(doctors)
+        // console.log('I got it' , doctors);
+        setSelectedDoctor(doctors)
          
     }
 
@@ -18,7 +18,7 @@ const ContextProvider = ({children}) => {
         handleAppoinmentDoctor,
         user,
         setUser,
-        selectDoctor
+        selectedDoctor
     }
    
 

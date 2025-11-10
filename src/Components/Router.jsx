@@ -4,7 +4,8 @@ import Home from "./Home";
 import About from "./About";
 import Doctors from "./Doctors";
 import ContactUs from "./ContactUs";
-import Appoinment from "./Appoinment";
+import DoctorDetails from "./DoctorDetails";
+import Appoinments from "./Appoinments";
 
 
 export const router = createBrowserRouter([
@@ -26,14 +27,23 @@ export const router = createBrowserRouter([
                 loader : () => fetch('doctors.json'),
                 hydrateFallbackElement: <>
                     <h1>Error 404 Not found</h1>
-                </>
+                </>                 
             }, 
-            {
-                path : "/appointments", 
-                element : <Appoinment></Appoinment>,     
-            }, 
-
-
+            { 
+                 path: '/doctors-details/:id',
+                 element : <DoctorDetails></DoctorDetails>,
+                 loader : async ({ params }) => {
+                    const pid = parseInt(params.id)
+                    const data = await fetch('doctors.json'); 
+                    const res = await data.json(); 
+                    const doctor = res.find((doc) => doc.id === pid)
+                    return doctor;
+            }
+         },
+         {
+            path:'/appoinments',
+            element:<Appoinments></Appoinments>
+         },
             {
                 path : '/contact-us', 
                 element : <ContactUs></ContactUs> 
