@@ -39,7 +39,7 @@ const Navbar = () => {
                 </div>
                 <div className="navbar-end">
                     <Link to={'/contact'}> <button 
-                    className="btn bg-blue-400 hover:bg-yellow-300">Contact</button></Link>
+                    className="btn bg-blue-500 text-white hover:bg-yellow-300">Contact</button></Link>
                 </div>
             </div>
         </div>
