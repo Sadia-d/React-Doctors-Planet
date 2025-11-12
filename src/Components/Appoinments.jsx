@@ -1,12 +1,24 @@
 import { useContext } from 'react';
 import { AppContext } from '../Context/AppContext';
 import { Link } from 'react-router';
+import toast from 'react-hot-toast';
 
 const Appoinments = () => {
 
   const { apoinmentDoctor } = useContext(AppContext);
-    const {handleCencelAppoinment} = useContext(AppContext)
+  const { handleCencelAppoinment } = useContext(AppContext);
 
+  const handleCenceled = (id) => {
+    handleCencelAppoinment(id);
+    toast.error(`Appointment Cancelled}`, {
+            style: {
+              fontSize: '18px',  
+              padding: '16px 24px',
+              borderRadius: '12px'
+            }
+        })
+
+  }
 
   return (
     <div className='mt-14'>
@@ -32,7 +44,7 @@ const Appoinments = () => {
                 <hr className='w-[800px] container mx-auto text-gray-400 py-3' />
 
                 <div className=' pt-3 py-6 flex justify-center'>
-                 <Link to={'/cancel'} > <button   className='btn lg:w-[240px] btn-outline btn-info hover:bg-blue-500 '>Cancel Appointment</button></Link>
+                  <Link to={'/cancel'} > <button onClick={()=>handleCenceled(doctor.id)}  className='btn lg:w-[240px] btn-outline btn-info hover:bg-blue-500 '>Cancel Appointment</button></Link>
                 </div>
               </div>
 
