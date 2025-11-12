@@ -23,7 +23,11 @@ const DoctorCard = ({ doctor }) => {
                     </div>
                    
                     
-                         <Link className='btn bg-blue-500 hover:bg-blue-800 w-full' to={`/doctors-details/${id}`}>Show Details</Link>
+                         <Link
+                          className='btn bg-blue-500
+                           hover:bg-blue-800 w-full text-white' 
+                           to={`/doctors-details/${id}`}>
+                            Show Details</Link>
                         
                 
                 </div>

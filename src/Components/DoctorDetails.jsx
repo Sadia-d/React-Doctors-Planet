@@ -46,7 +46,10 @@ const DoctorDetails = () => {
                          <p>Fees : {fees} tk </p>
                        </div>
                     </div>
-                    <Link to={'/appoinments'} ><button onClick={handleAppoinment} className="btn bg-yellow-500 text-white hover:bg-amber-600 ">Book to appoinment</button></Link>
+                    <Link to={'/appoinments'} >
+                    <button onClick={handleAppoinment} 
+                    className="btn bg-yellow-500 text-white
+                     hover:bg-amber-600 ">Book to appoinment</button></Link>
 
                 </div>
             </div>
