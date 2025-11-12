@@ -7,14 +7,22 @@ const ContextProvider = ({children}) => {
  const [apoinmentDoctor, setApoinmentDoctor] = useState([]);
 
     const handleAppoinmentDoctor = (doctors)=>{
+
+            const alreadyExist = apoinmentDoctor.some(doc => doc.id === doctors.id) 
+            if(alreadyExist){
+               return false
+            }
        setApoinmentDoctor(prev => [...prev , doctors])
+       return true
          
     }
 
     const handleCencelAppoinment=(id) =>{
-        setApoinmentDoctor((prevAppointments) =>
-    prevAppointments.filter((doctor, i) => i !== id)
-  );
+
+      setApoinmentDoctor((prevAppointments) =>
+      prevAppointments.filter((doctor) => doctor.id !== id)
+    )
+       
     }
 
 

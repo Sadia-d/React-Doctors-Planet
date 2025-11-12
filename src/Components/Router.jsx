@@ -6,6 +6,10 @@ import Doctors from "./Doctors";
 import DoctorDetails from "./DoctorDetails";
 import Appoinments from "./Appoinments";
 import CancelAppoinment from "./CancelAppoinment";
+import TopDoctList from "./TopDoctList";
+import Services from "./Pages/Services";
+import Contact from "./Pages/Contact";
+
 
 
 export const router = createBrowserRouter([
@@ -15,11 +19,15 @@ export const router = createBrowserRouter([
         children : [
             {
                 index : true, 
-                element : <Home></Home>
-            }, 
+                element : <Home></Home>,
+                 loader: () => fetch('doctors.json')
+               
+            },  
+            
             {
                 path : '/about', 
-                element: <About></About>
+                element: <About></About>,
+                loader:() => fetch('/team.json')
             }, 
             {
                 path : "/doctors", 
@@ -40,10 +48,17 @@ export const router = createBrowserRouter([
                     return doctor;
             }
          },
+         
+        
          {
             path:'/appoinments',
             element:<Appoinments></Appoinments>
          },
+         {
+            path:'/contact',
+            element:<Contact></Contact>
+         },
+        
          {
             path:'/cancel',
             element:<CancelAppoinment></CancelAppoinment>

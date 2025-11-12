@@ -4,12 +4,15 @@ import { Link, NavLink } from 'react-router';
 const Navbar = () => {
 
     const navLink = <>
-        <div className='flex md:flex-row flex-col justify-center gap-5 text-lg font-bold'>
-            <NavLink className={({isActive})=> isActive ? "border-b-4 text-blue-600" : ""} to={'/'}>Home</NavLink>
-            <NavLink className={({isActive})=> isActive ? "border-b-4 text-blue-600" : ""} to={'/doctors'}>Doctors</NavLink>
-              <NavLink className={({isActive})=> isActive ? "border-b-4 text-blue-600" : ""} to={'/appoinments'}>Appoinments</NavLink>
-            <NavLink className={({isActive})=> isActive ? "border-b-4 text-blue-600" : ""} to={'/about'}>About</NavLink>
-          
+        <div className='flex md:flex-row flex-col justify-center gap-5  font-medium'>
+            <NavLink className={({ isActive }) => isActive ? "border-b-2 text-yellow-600 font-bold" : ""} to={'/'}>Home</NavLink>
+
+            <NavLink className={({ isActive }) => isActive ? "border-b-2 text-yellow-600 font-bold" : ""} to={'/doctors'}>Doctors</NavLink>
+
+            <NavLink className={({ isActive }) => isActive ? "border-b-2 text-yellow-600 font-bold" : ""} to={'/appoinments'}>Appoinments</NavLink>
+
+            <NavLink className={({ isActive }) => isActive ? "border-b-2 text-yellow-600 font-bold" : ""} to={'/about'}>About</NavLink>
+
         </div>
     </>
 
@@ -27,7 +30,7 @@ const Navbar = () => {
                             {navLink}
                         </ul>
                     </div>
-                    <a className="btn btn-ghost text-xl">Doctors Planet</a>
+                    <a className="btn btn-ghost font-bold text-xl italic">Doctors <span className='text-blue-600' >Planet</span></a>
                 </div>
                 <div className="navbar-center hidden lg:flex">
                     <ul className="menu menu-horizontal px-1">
@@ -35,7 +38,8 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end">
-                    <Link to={'/doctors'}> <button className="btn bg-blue-400 hover:bg-yellow-300">Contact</button></Link>
+                    <Link to={'/contact'}> <button 
+                    className="btn bg-blue-400 hover:bg-yellow-300">Contact</button></Link>
                 </div>
             </div>
         </div>

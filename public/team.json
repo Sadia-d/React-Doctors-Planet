@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. Anjali Mehta",
+    "position": "Chief Medical Officer",
+    "image": "https://i.ibb.co/G3fqQ4rR/Doctor-2.jpg",
+    "bio": "Over 20 years of experience in internal medicine and hospital administration."
+  },
+  {
+    "id": 2,
+    "name": "Dr. Rajesh Kapoor",
+    "position": "Head of Cardiology",
+    "image": "https://i.ibb.co/fGp65FsK/Doctor-M-4.jpg",
+    "bio": "Expert in cardiovascular treatments with over 15 years of clinical experience."
+  },
+  {
+    "id": 3,
+    "name": "Dr. Priya Sharma",
+    "position": "Head of Pediatrics",
+    "image": "https://i.ibb.co/wFc0XChZ/doctor3.jpg",
+    "bio": "Passionate pediatrician with focus on child healthcare and preventive medicine."
+  },
+  {
+    "id": 4,
+    "name": "Dr. Sameer Verma",
+    "position": "Head of Neurology",
+    "image": "https://i.ibb.co/BHNXwkVS/Doctor-M-5.jpg",
+    "bio": "Specialist in neurological disorders with over 12 years of research and practice."
+  }
+]

@@ -1,37 +1,31 @@
-
-import { Link } from 'react-router';
-import banner from '../assets/26807.jpg'
+import { Link, useLoaderData } from 'react-router';
 import img from '../assets/image.webp'
+import { useEffect, useState } from 'react';
+import TopDoctList from './TopDoctList';
+import Banner from './Banner';
+import Services from './Pages/Services';
+
 
 const Home = () => {
+    
+    const [popular , setPopular] = useState([])
+    const data = useLoaderData()
+
+    useEffect( () =>{
+       const isPopular = data.filter(doctor => doctor.isPopular)
+       setPopular(isPopular)
+    },[data])
+    
+   
     return (
         <div className='mt-8'>
             {/* banner section start */}
-            <div
-                className="hero min-h-[540px]"
-                style={{
-                    backgroundImage:
-                        `url(${banner})`,
-                }}
-            >
-                <div className="hero-overlay"></div>
-                <div className="hero-content text-neutral-content text-center">
-                    <div className="max-w-md">
-                        <h1 className="mb-5 text-5xl font-bold">  Find Your Doctor Easily</h1>
-                        <p className="mb-5">
-                            Book appointments with top doctors near you.
-                        </p>
-                        <div>
-                            <Link to={'/doctors'}> <button className="btn hover:bg-blue-400">Book Appoinment</button></Link>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          <Banner></Banner>
             {/* banner section end*/}
 
 
             {/* search / services section start */}
-            <section className="container mx-auto py-12 mt-7 bg-green-50 text-center">
+            <section className="container mx-auto py-12 mt-7 bg-white shadow-xl text-center">
                 <h2 className="text-3xl font-bold text-blue-600 mb-4">
                     Find the Right Doctor
                 </h2>
@@ -67,6 +61,27 @@ const Home = () => {
                 </div>
             </div>
             {/* why choose section  end*/}
+
+                    {/* popular docotrs */}
+
+                    <div>
+                      <div className='text-center py-5'>
+                          <h1 className='text-3xl font-bold text-blue-600' > Popular Doctors 🩺</h1>
+                          <p className='text-lg text-gray-600 pt-3.5'>Our most consulted and highly-rated doctors.</p>
+                      </div>
+                        <div className='grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 justify-items-center px-5 mt-6 gap-7' >
+                            {
+                                popular.map(p => <TopDoctList
+                                key={p.id}
+                                p={p}
+                                ></TopDoctList>)
+                            }
+                        </div>
+                    </div> 
+
+                    {/* services */}
+                    <Services></Services>
+
 
         </div>
     );
