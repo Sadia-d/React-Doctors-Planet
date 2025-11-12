@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Link, NavLink } from 'react-router';
 
 const Navbar = () => {
@@ -7,8 +7,9 @@ const Navbar = () => {
         <div className='flex md:flex-row flex-col justify-center gap-5 text-lg font-bold'>
             <NavLink className={({isActive})=> isActive ? "border-b-4 text-blue-600" : ""} to={'/'}>Home</NavLink>
             <NavLink className={({isActive})=> isActive ? "border-b-4 text-blue-600" : ""} to={'/doctors'}>Doctors</NavLink>
+              <NavLink className={({isActive})=> isActive ? "border-b-4 text-blue-600" : ""} to={'/appoinments'}>Appoinments</NavLink>
             <NavLink className={({isActive})=> isActive ? "border-b-4 text-blue-600" : ""} to={'/about'}>About</NavLink>
-            <NavLink className={({isActive})=> isActive ? "border-b-4 text-blue-600" : ""} to={'/contact-us'}>Contact Us</NavLink>
+          
         </div>
     </>
 
@@ -34,7 +35,7 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end">
-                    <Link to={'/doctors'}> <button className="btn bg-blue-400 hover:bg-yellow-300">Book Appoinment</button></Link>
+                    <Link to={'/doctors'}> <button className="btn bg-blue-400 hover:bg-yellow-300">Contact</button></Link>
                 </div>
             </div>
         </div>

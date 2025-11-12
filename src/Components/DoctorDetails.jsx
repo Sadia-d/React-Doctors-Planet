@@ -1,10 +1,14 @@
+import { useContext } from "react";
 import { Link, useLoaderData } from "react-router";
+import { AppContext } from "../Context/AppContext";
 
 
 
 const DoctorDetails = () => {
         const doctors = useLoaderData()
     const {name, image, speciality, education, workingAt, experience} = doctors; 
+
+    const {handleAppoinmentDoctor} = useContext(AppContext)
 
     return (
         <div className='bg-sky-200 p-10'>
@@ -25,7 +29,7 @@ const DoctorDetails = () => {
                         <p>Working at : {workingAt}</p>
                         <p>Experience : {experience}</p>
                     </div>
-                    <Link to={'/appoinments'} ><button className="btn ">Book to appoinment</button></Link>
+                    <Link to={'/appoinments'} ><button onClick={() =>handleAppoinmentDoctor(doctors)} className="btn ">Book to appoinment</button></Link>
                    
                 </div>
             </div>

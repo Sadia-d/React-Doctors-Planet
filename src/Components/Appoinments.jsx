@@ -1,125 +1,47 @@
-import { useContext, useEffect, useState } from "react";
-import { AppContext } from "../Context/AppContext";
+import { useContext } from 'react';
+import { AppContext } from '../Context/AppContext';
+import { Link } from 'react-router';
+
+const Appoinments = () => {
+
+  const { apoinmentDoctor } = useContext(AppContext);
+    const {handleCencelAppoinment} = useContext(AppContext)
 
 
-const Appoinment = () => {
-
-    const {selectedDoctor} = useContext(AppContext)
-  
-    
-const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    date: "",
-    time: "",
-    doctor: "",
-    message: "",
-  });
-
-  // Auto-fill doctor name if selected
-  useEffect(() => {
-    if (selectedDoctor) {
-      setFormData((prev) => ({ ...prev, doctor: selectedDoctor }));
-    }
-  }, [selectedDoctor]);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert("Your appointment request has been submitted successfully!");
-    console.log(formData);
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      date: "",
-      time: "",
-      doctor: "",
-      message: "",
-    });
-  };
-
-      return(
-
-           <div className="bg-blue-50 min-h-screen flex justify-center items-center py-10 px-4">
-      <div className="bg-white shadow-xl rounded-2xl p-10 w-full max-w-2xl">
-        <h2 className="text-3xl font-bold text-center text-blue-700 mb-6">
-          Book an Appointment
-        </h2>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-
-             <div>
-            <label className="block font-semibold mb-1">Full Name</label>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
-              placeholder="Enter your name"
-            />
-          </div>
-
-          {/* Email */}
-          <div>
-            <label className="block font-semibold mb-1">Email Address</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
-              placeholder="Enter your email"
-            />
-          </div>
-
-          {/* Phone */}
-          <div>
-            <label className="block font-semibold mb-1">Phone Number</label>
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
-              placeholder="Enter your phone number"
-            />
-          </div>
-
-
-          {/* Doctor Name (auto-filled) */}
-          <div>
-            <label className="block font-semibold mb-1">Doctor Name</label>
-            <input
-              type="text"
-              name="doctor"
-              value={formData.doctor}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
-              placeholder="Doctor name"
-            />
-          </div>
-  
-
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition duration-200"
-          >
-            Submit Appointment
-          </button>
-        </form>
+  return (
+    <div className='mt-14'>
+      <div className='text-center'>
+        <h1 className='text-2xl font-bold'>My Today's Appointments</h1>
       </div>
+      {
+        apoinmentDoctor.map((doctor, index) => {
+          return (
+            <div key={index} className='mt-6'>
+              <div className=' w-5/6   mx-auto  bg-white shadow-2xl rounded-lg'>
+
+                <div className=' flex justify-around items-center py-4 mb-5'>
+                  <div>
+                    <h1 className='text-2xl font-bold' >{doctor.name}</h1>
+                    <p className='text-lg text-gray-500 mt-2'>{doctor.education}</p>
+                  </div>
+                  <div>
+                    <p className='text-xl text-gray-400 font-bold'>Appoinment Fee : {doctor.fees} </p>
+                  </div>
+
+                </div>
+                <hr className='w-[800px] container mx-auto text-gray-400 py-3' />
+
+                <div className=' pt-3 py-6 flex justify-center'>
+                 <Link to={'/cancel'} > <button   className='btn lg:w-[240px] btn-outline btn-info hover:bg-blue-500 '>Cancel Appointment</button></Link>
+                </div>
+              </div>
+
+            </div>
+          )
+        })
+      }
     </div>
-         )
+  );
 };
 
-export default Appoinment;
+export default Appoinments;

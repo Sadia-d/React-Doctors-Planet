@@ -5,8 +5,6 @@ const DoctorCard = ({ doctor }) => {
 
  const {id,name, image, speciality, education, workingAt, experience} = doctor; 
 
-   
-
 
     return (
         <div>

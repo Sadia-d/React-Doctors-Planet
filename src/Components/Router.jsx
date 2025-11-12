@@ -3,9 +3,9 @@ import RootLayout from "./RootLayout";
 import Home from "./Home";
 import About from "./About";
 import Doctors from "./Doctors";
-import ContactUs from "./ContactUs";
 import DoctorDetails from "./DoctorDetails";
 import Appoinments from "./Appoinments";
+import CancelAppoinment from "./CancelAppoinment";
 
 
 export const router = createBrowserRouter([
@@ -44,10 +44,11 @@ export const router = createBrowserRouter([
             path:'/appoinments',
             element:<Appoinments></Appoinments>
          },
-            {
-                path : '/contact-us', 
-                element : <ContactUs></ContactUs> 
-            }
+         {
+            path:'/cancel',
+            element:<CancelAppoinment></CancelAppoinment>
+         },
+           
         ]
     }
 ])

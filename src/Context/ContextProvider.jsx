@@ -4,13 +4,19 @@ import { AppContext } from "./AppContext";
 
 const ContextProvider = ({children}) => {
 
- const [selectedDoctor, setSelectedDoctor] = useState("");
+ const [apoinmentDoctor, setApoinmentDoctor] = useState([]);
 
     const handleAppoinmentDoctor = (doctors)=>{
-        // console.log('I got it' , doctors);
-        setSelectedDoctor(doctors)
+       setApoinmentDoctor(prev => [...prev , doctors])
          
     }
+
+    const handleCencelAppoinment=(id) =>{
+        setApoinmentDoctor((prevAppointments) =>
+    prevAppointments.filter((doctor, i) => i !== id)
+  );
+    }
+
 
     const [user,setUser] = useState({name:'Rahiim',  age:20, });
 
@@ -18,7 +24,9 @@ const ContextProvider = ({children}) => {
         handleAppoinmentDoctor,
         user,
         setUser,
-        selectedDoctor
+      apoinmentDoctor,
+      setApoinmentDoctor,
+      handleCencelAppoinment
     }
    
 
